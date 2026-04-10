@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lumiere</title>
+
+<style>
+body{
+font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:#0b1220;
+color:#fff;
+margin:0;
+}
+
+.wrap{
+max-width:520px;
+margin:0 auto;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:16px;
+}
+
+.card{
+background:#111b31;
+border:1px solid rgba(255,255,255,.12);
+border-radius:18px;
+padding:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+h1{
+font-size:18px;
+margin:0 0 10px;
+}
+
+.label{
+font-size:12px;
+opacity:.7;
+margin-top:10px;
+}
+
+.value{
+font-size:15px;
+font-weight:700;
+}
+
+.ibanBox{
+margin-top:8px;
+padding:12px;
+background:#0b1220;
+border:1px dashed rgba(255,255,255,.25);
+border-radius:12px;
+}
+
+.btns{
+display:flex;
+gap:8px;
+margin-top:12px;
+flex-wrap:wrap;
+}
+
+button,a{
+border:0;
+cursor:pointer;
+padding:10px 12px;
+border-radius:12px;
+font-weight:700;
+text-decoration:none;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+}
+
+.primary{background:#e11d48;color:#fff;}
+.secondary{
+background:rgba(255,255,255,.12);
+color:#fff;
+border:1px solid rgba(255,255,255,.18);
+}
+
+.social a{
+flex:1;
+}
+
+.toast{
+margin-top:8px;
+font-size:12px;
+color:#a7f3d0;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<!-- SOSYAL -->
+<div class="card">
+<h1>Lumiere Beauté</h1>
+
+<div class="btns social">
+<a class="primary" href="https://wa.me/905010773131" target="_blank">WhatsApp</a>
+<a class="secondary" href="https://share.google/3Xz4LbdMB2IVsznzb" target="_blank">Google Yorum</a>
+<a class="secondary" href="https://www.instagram.com/lumiere.beaute.iskenderun?igsh=MTZpdGF6NnNlcjc1" target="_blank">Instagram</a>
+</div>
+
+<div class="btns">
+<a class="secondary" href="tel:05010773131">Ara</a>
+</div>
+</div>
+
+
+<!-- 1. BANKA -->
+<div class="card">
+<h1>QNB Finansbank</h1>
+
+<div class="label">Alıcı</div>
+<div class="value">Nazım Hikmet GÜR</div>
+
+<div class="label">IBAN</div>
+<div class="ibanBox">
+<div class="value">TR20 0011 1000 0000 0037 9299 61</div>
+</div>
+
+<div class="btns">
+<button class="primary" onclick="copyIBAN('TR200011100000000037929961',this)">Kopyala</button>
+</div>
+
+<div class="toast">Kopyalandı ✅</div>
+</div>
+
+
+<!-- 2. BANKA -->
+<div class="card">
+<h1>Ziraat Bankası</h1>
+
+<div class="label">Alıcı</div>
+<div class="value">ABDULRAHİM GÜLDAĞ</div>
+
+<div class="label">IBAN</div>
+<div class="ibanBox">
+<div class="value">TR65 0001 0016 9186 3590 9550 0107</div>
+</div>
+
+<div class="btns">
+<button class="primary" onclick="copyIBAN('TR65000100169186359095500107',this)">Kopyala</button>
+</div>
+
+<div class="toast">Kopyalandı ✅</div>
+</div>
+
+</div>
+
+<script>
+function showToast(el){
+const toast=el.closest(".card").querySelector(".toast");
+toast.style.display="block";
+setTimeout(()=>toast.style.display="none",1500);
+}
+
+function copyIBAN(iban,btn){
+navigator.clipboard.writeText(iban);
+showToast(btn);
+}
+</script>
+
+</body>
+</html>
